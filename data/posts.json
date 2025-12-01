@@ -1,0 +1,51 @@
+[
+  {
+    "topic_id": "vs_mock_1764570594864",
+    "category": "General",
+    "title": "[Modified] 짜장면 vs 짬뽕 대결",
+    "content": {
+      "intro": "지긋지긋한 논쟁 오늘 끝낸다.",
+      "side_A": {
+        "name": "전자 (Left)",
+        "arguments": [
+          "Mock arg A1",
+          "Mock arg A2",
+          "Mock arg A3"
+        ]
+      },
+      "side_B": {
+        "name": "후자 (Right)",
+        "arguments": [
+          "Mock arg B1",
+          "Mock arg B2",
+          "Mock arg B3"
+        ]
+      },
+      "closing": "투표하고 가라."
+    },
+    "comments": [
+      {
+        "user_id": "user_1",
+        "type": "Side_A",
+        "text": "닥전이지 이걸 고민하냐?",
+        "likes": 42
+      },
+      {
+        "user_id": "user_2",
+        "type": "Side_B",
+        "text": "생각 좀 하고 살아라 후자가 맞음.",
+        "likes": 15
+      },
+      {
+        "user_id": "user_3",
+        "type": "Neutral",
+        "text": "점심 뭐먹지",
+        "likes": 5
+      }
+    ],
+    "vote_count": {
+      "side_A": 100,
+      "side_B": 80
+    }
+  }
+]
