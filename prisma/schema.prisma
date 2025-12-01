@@ -1,0 +1,57 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("POSTGRES_PRISMA_URL") // Uses connection pooling
+  directUrl = env("POSTGRES_URL_NON_POOLING") // Uses direct connection
+}
+
+model VsPost {
+  id          String   @id @default(uuid())
+  topicId     String   @unique @map("topic_id")
+  category    String
+  title       String
+
+  // Content fields
+  intro       String
+  closing     String
+
+  // Side A
+  sideAName   String   @map("side_a_name")
+  sideAArgs   String[] @map("side_a_args")
+
+  // Side B
+  sideBName   String   @map("side_b_name")
+  sideBArgs   String[] @map("side_b_args")
+
+  // Vote Counts
+  voteCountA  Int      @map("vote_count_a")
+  voteCountB  Int      @map("vote_count_b")
+
+  comments    VsComment[]
+
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("vs_posts")
+}
+
+model VsComment {
+  id        String   @id @default(uuid())
+  post      VsPost   @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId    String   @map("post_id")
+
+  userId    String   @map("user_id")
+  userType  String   @map("user_type") // Side_A, Side_B, Neutral, etc.
+  text      String
+  likes     Int      @default(0)
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("vs_comments")
+}
